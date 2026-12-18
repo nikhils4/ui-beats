@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GitHubIcon } from "@/components/icons";
+import { SponsorStrip } from "@/components/website/sponsor-strip";
 import { siteConfig } from "@/lib/site";
 
 const columns = [
@@ -28,6 +29,7 @@ const columns = [
     title: "Project",
     links: [
       { label: "Blog", href: "/blogs" },
+      { label: "Sponsor", href: "/sponsors" },
       { label: "GitHub", href: siteConfig.links.github, external: true },
       {
         label: "Report an issue",
@@ -109,6 +111,7 @@ export function Footer() {
             </a>
             , for the web.
           </p>
+          <SponsorStrip className="justify-center" />
           <p>MIT Licensed</p>
         </div>
       </div>

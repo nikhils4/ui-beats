@@ -9,21 +9,28 @@ not carrying anyone.
 
 ## Where this actually stands
 
-Measured 2026-08-16, so that the boxes below are read against real numbers
-rather than intent.
+Measured 2026-08-17 and not re-measured since, so read it as the August
+snapshot. Pull request statuses below were rechecked on 2026-12-17. The 2026-08-16 baseline is kept alongside, because the
+point of the table is the delta.
 
-| Signal                        | Value                                |
-| ----------------------------- | ------------------------------------ |
-| Stars                         | 227, from 2024-07-08                 |
-| Recent star rate              | ~2/month (26 stars since 2025-06-27) |
-| Repo views, trailing 14 days  | 79 views / 15 uniques                |
-| Referrers, trailing 14 days   | github.com (2 uniques), Google (1)   |
-| `@uibeats/mcp` downloads, 30d | 0                                    |
+| Signal                        | 2026-08-16                           | 2026-08-17            |
+| ----------------------------- | ------------------------------------ | --------------------- |
+| Stars                         | 227, from 2024-07-08                 | 229                   |
+| Recent star rate              | ~2/month (26 stars since 2025-06-27) | too early to reread   |
+| Repo views, trailing 14 days  | 79 views / 15 uniques                | 254 views / 37        |
+| Referrers, trailing 14 days   | github.com (2 uniques), Google (1)   | github.com 91, Bing 2 |
+| `@uibeats/mcp` downloads, 30d | 0                                    | 245, all on one day   |
 
-Two of the three top-viewed paths are `/pulls` and `/security/dependabot`,
-which is the maintainer looking at his own repo. The honest reading is that
-there is no inbound discovery path at all right now, not that the components
-are being found and passed over.
+None of this is traction yet, and it should not be read as any. The view rise
+tracks pull requests opened from this account on 2026-08-16, so most of that
+github.com referral is the submissions themselves rather than readers. The 245
+npm downloads landed entirely on 2026-08-15 with zero on every other day, which
+is the shape of a mirror or a crawler, not of people installing a server.
+
+Two of the three top-viewed paths on 2026-08-16 were `/pulls` and
+`/security/dependabot`, which is the maintainer looking at his own repo. The
+honest reading is still that there is no inbound discovery path, only that
+several have now been applied for.
 
 ## Canonical facts
 
@@ -48,35 +55,43 @@ Longer blurb, for anywhere that allows a paragraph:
 > interactive playground and a reduced-motion path, and the whole catalogue is
 > available to coding agents over MCP.
 
-The GitHub repo description is not currently one of these. It still reads
-"Framer Motion", which the project moved off, and it does not match the
-one-liner above. Fixing it costs nothing and it is the first line of copy
-anyone sees on the repo.
+The GitHub repo description and topics were corrected on 2026-08-16. The
+description now carries the hero line rather than the old "Framer Motion" copy,
+and the topic list went from 6 to 18.
 
 ## Landed
 
 - [x] **awesome-shadcn-ui**: https://github.com/birobirobiro/awesome-shadcn-ui
-      Row in `Libs and Components` since 2024-12-27. The description was thin
-      and is being replaced by PR #591 below.
+      Row in `Libs and Components` since 2024-12-27. The thin description was
+      replaced by PR #591, merged 2026-09-19.
 - [x] **awesome-uikit**: https://github.com/jaywcjlove/awesome-uikit
 - [x] **awesome-shadcnui**: https://github.com/2-fly-4-ai/awesome-shadcnui
 - [x] **shadcntemplates.com**: https://shadcntemplates.com
 - [x] FMHY developer-tools mirrors, downstream of awesome-shadcn-ui. Not
       submitted directly and not worth submitting to individually.
+- [x] **awesome-ui-component-library** (1.7k): merged 2026-08-16.
+      https://github.com/anubhavsrivastava/awesome-ui-component-library/pull/52
+- [x] **claude-skill-registry** (561k community catalogue): merged 2026-08-17.
+      https://github.com/majiayu000/claude-skill-registry-core/pull/277
+      Submissions go to the `-core` repo; the popular one is a generated
+      artifact that is overwritten on each publish cycle. The next cycle picks
+      up `skills/ui-beats` from this repo.
 
 ## Open pull requests
 
-Opened 2026-08-16. Each is a single-line diff written in the destination's own
-row format.
+Each is a single-line diff written in the destination's own row format.
 
-- [ ] **design-resources-for-developers** (66.7k):
-      https://github.com/bradtraversy/design-resources-for-developers/pull/1686
-- [ ] **awesome-ui-component-library** (1.7k):
-      https://github.com/anubhavsrivastava/awesome-ui-component-library/pull/52
 - [ ] **bytefer/awesome-shadcn-ui** (726):
       https://github.com/bytefer/awesome-shadcn-ui/pull/31
-- [ ] **awesome-shadcn-ui description fix**:
-      https://github.com/birobirobiro/awesome-shadcn-ui/pull/591
+
+## Closed without landing
+
+- **design-resources-for-developers** (66.7k): PR #1686. The repository has
+  since turned pull requests off, so there is no way back in through GitHub.
+- **awesome-mcp-servers** (68k): PR #12275, closed unmerged on 2026-10-08.
+  Their listing rule needs the server on Glama (https://glama.ai/mcp/servers)
+  and passing its checks first, with a score badge on the entry. Resubmit
+  once the Glama listing exists.
 
 ## Directories that need a browser
 
@@ -100,13 +115,20 @@ too. Checked 2026-08-16 against the raw READMEs of `punkpeye/awesome-mcp-servers
 (1.3 MB, zero hits), `wong2`, `appcypher` and `modelcontextprotocol/servers`.
 That makes it an uncontested category rather than a race.
 
-- [ ] **MCP server registry**: https://github.com/modelcontextprotocol/registry
-      The server card is already served at
-      https://uibeats.com/.well-known/mcp.json and generated by
-      `yarn registry:build`, so a submission points at that rather than
-      restating it.
-- [ ] **Awesome MCP Servers**: https://github.com/punkpeye/awesome-mcp-servers
-      Category: "Developer Tools" / UI. One line, linking `@uibeats/mcp`.
+- [x] **MCP server registry**: https://github.com/modelcontextprotocol/registry
+      Listed as `com.uibeats/mcp` 0.1.3, checked 2026-12-17 against the
+      registry's search API. DNS authentication for the `com.uibeats`
+      namespace uses an apex TXT record on uibeats.com, and the registry reads
+      `"mcpName": "com.uibeats/mcp"` from the published npm package. The
+      signing key lives at `~/.config/mcp-publisher/uibeats.key.pem`, mode 600,
+      outside this repo; every future publish re-authenticates with it.
+      Replacing it means swapping the apex TXT record and deleting the old one,
+      because a stale record is tried first and fails verification.
+- [ ] **Awesome MCP Servers**: PR closed unmerged; see "Closed without
+      landing" above. Needs the Glama listing first.
+- [ ] **Glama**: https://glama.ai/mcp/servers. Not previously on this list.
+      It is now a prerequisite for the awesome-mcp-servers entry rather than an
+      optional extra.
 - [ ] **Smithery**: https://smithery.ai. Hosted MCP directory, form submission.
 
 ## Why this is on the list at all

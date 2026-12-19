@@ -14,6 +14,39 @@ test.describe("marketing pages", () => {
     await expect(page).toHaveURL(/\/docs\//);
   });
 
+  /*
+   * Netlify's open source plan requires this exact credit on the main page and
+   * downgrades the plan when it goes missing. The unit suite only checks the
+   * config; this checks the home page actually renders it.
+   */
+  test("home footer credits Netlify in the wording its plan requires", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(
+      page
+        .getByRole("contentinfo")
+        .getByRole("link", { name: "This site is powered by Netlify" }),
+    ).toHaveAttribute("href", "https://www.netlify.com");
+  });
+
+  /*
+   * Netlify's credit is required before its programme reviews the project, so
+   * it is in the footer but must not appear on the wall as a backer until
+   * `accepted` is set.
+   */
+  test("sponsors wall lists only companies that have accepted", async ({
+    page,
+  }) => {
+    await page.goto("/sponsors");
+    const wall = page.locator('section[aria-labelledby="backers"]');
+    await expect(wall).toBeVisible();
+    await expect(wall.getByText("Netlify")).toHaveCount(0);
+    await expect(
+      wall.getByRole("link", { name: /your logo here/i }),
+    ).toHaveCount(1);
+  });
+
   test("blog index lists posts and filters by category", async ({ page }) => {
     await page.goto("/blogs");
     await expect(

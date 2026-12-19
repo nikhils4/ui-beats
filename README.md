@@ -188,6 +188,10 @@ Eighteen components (Tilt Card, Text Scramble, Magnetic Button, Stagger List, Do
   <img src="https://contrib.rocks/image?repo=nikhils4/ui-beats" alt="Contributors" />
 </a>
 
+## Sponsors
+
+UI Beats is free and MIT licensed. Companies can back it with their product, their services or direct support. See the [sponsors page](https://uibeats.com/sponsors) or write to hello@nikhils.ca.
+
 ## Security
 
 Found a vulnerability? Please follow [SECURITY.md](SECURITY.md) rather than opening a public issue.
@@ -195,3 +199,5 @@ Found a vulnerability? Please follow [SECURITY.md](SECURITY.md) rather than open
 ## License
 
 [MIT](LICENSE.md) © [Nikhil Singh](https://nikhils4.vercel.app)
+
+This site is powered by [Netlify](https://www.netlify.com).

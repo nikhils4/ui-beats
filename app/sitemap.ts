@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // editor") has nothing to do with the component pages, so it earns a
     // priority of its own rather than trailing them.
     { url: absoluteUrl("/motion-studio"), lastModified: now, priority: 0.9 },
+    { url: absoluteUrl("/sponsors"), lastModified: now, priority: 0.5 },
     ...GETTING_STARTED.items.map((item) => ({
       url: absoluteUrl(item.path),
       lastModified: now,

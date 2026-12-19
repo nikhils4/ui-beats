@@ -30,6 +30,7 @@ import { GitHubIcon } from "@/components/icons";
 import { siteConfig } from "@/lib/site";
 import { ModeToggle } from "./ui-theme-toggle";
 import { CommandMenu } from "./command-menu";
+import { SponsorStrip } from "./sponsor-strip";
 import { cn } from "@/lib/utils";
 
 export const SideNav = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
@@ -268,6 +269,17 @@ export const SideNav = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
       </SidebarContent>
 
       <SidebarFooter className="px-2 py-4">
+        {state === "expanded" ? (
+          <div className="px-1 pb-1 text-xs text-muted-foreground">
+            <SponsorStrip acceptedOnly />
+            <Link
+              href="/sponsors"
+              className="mt-1 inline-block underline-offset-4 hover:text-foreground hover:underline"
+            >
+              Become a sponsor
+            </Link>
+          </div>
+        ) : null}
         <div className="flex w-full items-center gap-2">
           {state === "expanded" ? <ModeToggle variant="outline" /> : null}
           {/*

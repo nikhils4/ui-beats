@@ -29,6 +29,11 @@ export interface Backer {
   /** A logo file under `public/`, shown beside the name where there is room. */
   logo?: string;
   /**
+   * Show the logo white on the dark theme. For marks drawn in a dark brand
+   * colour, which would otherwise vanish against the dark background.
+   */
+  darkLogoWhite?: boolean;
+  /**
    * Whether the company has actually taken the project on. Only accepted
    * backers go on the sponsors page's wall and in the docs sidebar. The credit
    * line in the footer and README shows either way, because some programmes
@@ -54,6 +59,18 @@ export const BACKERS: Backer[] = [
     // Simple Icons (CC0), in Netlify's own teal.
     logo: "/backers/netlify.svg",
     accepted: false,
+  },
+  {
+    // Dec 11, 2026: Sentry support confirmed the "Nikhil Singh" organization
+    // has been on the Sentry for Good sponsored plan since 2021. UI Beats
+    // reports its errors to a project in that organization.
+    name: "Sentry",
+    role: "Error monitoring sponsored by",
+    href: "https://sentry.io",
+    // Simple Icons (CC0), in Sentry's own purple.
+    logo: "/backers/sentry.svg",
+    darkLogoWhite: true,
+    accepted: true,
   },
 ];
 

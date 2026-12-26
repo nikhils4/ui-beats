@@ -201,3 +201,5 @@ Found a vulnerability? Please follow [SECURITY.md](SECURITY.md) rather than open
 [MIT](LICENSE.md) © [Nikhil Singh](https://nikhils4.vercel.app)
 
 This site is powered by [Netlify](https://www.netlify.com).
+
+Error monitoring sponsored by [Sentry](https://sentry.io).

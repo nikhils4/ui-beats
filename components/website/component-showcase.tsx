@@ -47,6 +47,7 @@ import TextWriter from "@/components/demo/text/text-writer";
 import GradientFlow from "@/components/demo/background/gradient-flow";
 import { InView } from "@/components/website/in-view";
 import { cn } from "@/lib/utils";
+import { SectionAction, SectionHead } from "@/components/website/section-head";
 
 /**
  * Live component showcase.
@@ -85,8 +86,8 @@ function Tile({
   return (
     <div
       className={cn(
-        "group relative isolate overflow-hidden rounded-2xl bg-muted/30 ring-1 ring-border/60 transition-all",
-        "hover:bg-muted/50 hover:ring-brand/30",
+        "group relative isolate overflow-hidden rounded-2xl bg-card/50 ring-1 ring-border/70 transition-all channel",
+        "hover:bg-card hover:ring-brand/40",
         className,
       )}
     >
@@ -101,19 +102,30 @@ function Tile({
 
       {/* Label sits over the demo rather than in a separate header strip, so
           the component itself stays the focus. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between bg-gradient-to-t from-background/90 to-transparent px-4 pt-8 pb-3 text-xs font-medium">
-        {interactive ? (
-          <Link
-            href={href}
-            className="pointer-events-auto text-foreground/70 transition-colors hover:text-foreground"
-          >
-            {label}
-          </Link>
-        ) : (
-          <span className="text-foreground/70 transition-colors group-hover:text-foreground">
-            {label}
-          </span>
-        )}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between bg-gradient-to-t from-background/90 to-transparent px-4 pt-8 pb-3">
+        {/* The channel number is printed by CSS counters (see
+            `channel-number` in globals.css), so it renumbers itself when
+            tiles move. Hidden at the four-column breakpoint, where
+            `grid-flow-dense` places tiles out of DOM order and the numbers
+            would read out of sequence. */}
+        <span className="flex items-center gap-2 eyebrow text-[10px]">
+          <span
+            aria-hidden="true"
+            className="text-foreground/50 tabular-nums channel-number sm:max-lg:hidden"
+          />
+          {interactive ? (
+            <Link
+              href={href}
+              className="pointer-events-auto text-foreground/70 transition-colors hover:text-foreground"
+            >
+              {label}
+            </Link>
+          ) : (
+            <span className="text-foreground/70 transition-colors group-hover:text-foreground">
+              {label}
+            </span>
+          )}
+        </span>
         <ArrowUpRight className="size-3.5 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
       </div>
 
@@ -336,27 +348,20 @@ export function ComponentShowcase({ total }: { total: number }) {
   return (
     <section className="relative border-t border-border/60">
       <div className="mx-auto max-w-(--breakpoint-xl) px-4 py-24 md:px-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-brand uppercase">
-              The library
-            </p>
-            <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-tighter text-balance sm:text-4xl">
-              Components that earn their place
-            </h2>
-            <p className="mt-3 max-w-md text-sm text-muted-foreground">
-              Everything below is the real component, running. Drag the deck,
-              scratch the card, press the button.
-            </p>
-          </div>
-          <Link
-            href="/docs/getting-started/introduction"
-            className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            All {total} components
-            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-        </div>
+        <SectionHead
+          track="01"
+          label="The library"
+          title="Every channel, live"
+          description="Everything below is the real component, running. Drag the deck, scratch the card, press the button."
+          action={
+            <Link href="/docs/getting-started/introduction" className="group">
+              <SectionAction>
+                All {total} components
+                <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </SectionAction>
+            </Link>
+          }
+        />
 
         {/* `grid-flow-dense` backfills the gaps that row-spanning tiles leave
             behind at the narrower breakpoints.
@@ -369,7 +374,7 @@ export function ComponentShowcase({ total }: { total: number }) {
             must sum to a multiple of six with the row-spanning tiles paired
             off. Adding a tile means checking both that and the four-column
             case, where the same tiles pack differently. */}
-        <div className="mt-12 grid grid-flow-dense auto-rows-[11rem] grid-cols-1 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+        <div className="mt-12 grid grid-flow-dense auto-rows-[11rem] grid-cols-1 gap-3 channel-grid sm:grid-cols-4 lg:grid-cols-6">
           <Tile
             href="/docs/background/retro-grid"
             label="Retro Grid"

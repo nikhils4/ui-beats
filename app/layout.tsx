@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import {
-  Bricolage_Grotesque,
-  Instrument_Sans,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Archivo, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Toaster } from "sonner";
 import "./globals.css";
@@ -16,20 +12,24 @@ import { siteConfig, absoluteUrl } from "@/lib/site";
 /*
  * Type pairing.
  *
- * Bricolage Grotesque carries the headings. It has real personality at large
- * sizes without the "default framework template" look Geist had picked up.
- * Instrument Sans handles UI and body text, where it stays quiet and legible
- * at 14–17px. JetBrains Mono is the code face: a true 1/l/I distinction and a
- * slashed zero, which matter in a library people read snippets from.
+ * Archivo carries the headings. Its width axis runs from 62% to 125%, so the
+ * same family sets the wide, mixing-desk display lines (`font-wide`) and
+ * ordinary headings, without a second display face to load. Instrument Sans
+ * handles UI and body text, where it stays quiet and legible at 14-17px.
+ * JetBrains Mono is the code face and the voice of every label: a true 1/l/I
+ * distinction and a slashed zero, which matter in a library people read
+ * snippets from.
  *
  * All three are variable fonts, self-hosted by next/font at build time, so
- * there is no external request and no layout shift.
+ * there is no external request. The fallback metrics next/font generates
+ * match Archivo at its normal width, so lines set in `font-wide` can still
+ * reflow slightly on a slow connection before the font arrives.
  */
-const fontDisplay = Bricolage_Grotesque({
+const fontDisplay = Archivo({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  variable: "--font-archivo",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  axes: ["wdth"],
 });
 
 const fontSans = Instrument_Sans({

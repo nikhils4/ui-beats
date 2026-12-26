@@ -29,7 +29,8 @@ export interface DocsCrumb {
 export function DocsBreadcrumb({ items }: { items: DocsCrumb[] }) {
   return (
     <div className="flex items-center gap-1">
-      <SidebarTrigger className="-ml-1.5 size-7 shrink-0 text-muted-foreground" />
+      {/* Phones get the menu button in the docs top bar instead. */}
+      <SidebarTrigger className="-ml-1.5 hidden size-7 shrink-0 text-muted-foreground md:inline-flex" />
       <Breadcrumb>
         <BreadcrumbList className="text-xs sm:gap-1.5">
           {items.map((item, index) => (

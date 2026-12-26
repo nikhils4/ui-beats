@@ -4,25 +4,13 @@ import { cn } from "@/lib/utils";
 /**
  * The one-line credit for whoever backs the project.
  *
- * Rendered in the site footer, which the home page carries, and in the docs
- * sidebar while it is expanded.
+ * Rendered in the site footer, which the home page carries. The docs sidebar
+ * has its own stacked card for accepted backers (`SidebarSponsors`).
  */
-export function SponsorStrip({
-  className,
-  acceptedOnly = false,
-}: {
-  className?: string;
-  /**
-   * Leave out credits that are not backing yet. The footer shows every
-   * credit because Netlify's programme requires its line on the main page;
-   * the docs sidebar sits beside a "Become a sponsor" link, where a hosting
-   * credit would read as sponsorship.
-   */
-  acceptedOnly?: boolean;
-}) {
-  const credits = acceptedOnly
-    ? BACKERS.filter((backer) => backer.accepted)
-    : BACKERS;
+export function SponsorStrip({ className }: { className?: string }) {
+  // Every credit, accepted or not: Netlify's programme requires its line on
+  // the main page before it reviews an application.
+  const credits = BACKERS;
   if (credits.length === 0) return null;
 
   return (

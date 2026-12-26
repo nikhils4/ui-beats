@@ -53,14 +53,18 @@ test.describe("marketing pages", () => {
       page.getByRole("heading", { name: "Blog", level: 1 }),
     ).toBeVisible();
 
-    const cards = page.getByRole("link", { name: /read more/i });
+    // Each card is one link wrapping the post's title heading.
+    const cards = page
+      .getByRole("link")
+      .filter({ has: page.getByRole("heading", { level: 2 }) });
     await expect(cards.first()).toBeVisible();
   });
 
   test("a blog post renders its body", async ({ page }) => {
     await page.goto("/blogs");
     await page
-      .getByRole("link", { name: /read more/i })
+      .getByRole("link")
+      .filter({ has: page.getByRole("heading", { level: 2 }) })
       .first()
       .click();
     await expect(page).toHaveURL(/\/blogs\/[a-z0-9-]+$/);
@@ -127,7 +131,8 @@ test.describe("accessibility basics", () => {
   test("images carry alt text", async ({ page }) => {
     await page.goto("/blogs");
     await page
-      .getByRole("link", { name: /read more/i })
+      .getByRole("link")
+      .filter({ has: page.getByRole("heading", { level: 2 }) })
       .first()
       .click();
     await expect(page).toHaveURL(/\/blogs\/[a-z0-9-]+$/);

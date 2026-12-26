@@ -24,10 +24,12 @@ export const metadata: Metadata = {
  */
 export default function BlogsPage() {
   return (
-    <div className="container mx-auto px-4 pt-12 pb-24">
-      <header className="mb-12 text-center">
-        <h1 className="text-3xl font-bold tracking-tight">Blog</h1>
-        <p className="mt-2 text-muted-foreground">
+    <div className="mx-auto max-w-(--breakpoint-xl) px-4 pt-14 pb-24 md:px-8 md:pt-20">
+      <header className="mb-10 text-center">
+        <h1 className="text-4xl font-bold tracking-[-0.035em] sm:text-6xl">
+          Blog
+        </h1>
+        <p className="mt-4 text-base text-muted-foreground sm:text-lg">
           Tutorials and guides on frontend, design, and web animation.
         </p>
       </header>

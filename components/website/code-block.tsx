@@ -53,19 +53,32 @@ export async function CodeBlock({
       {/*
         The button floats over the code, and a line longer than the column (an
         install URL on a phone, say) used to run underneath it unreadably. A
-        translucent backdrop keeps the glyphs behind it from colliding.
+        solid backdrop keeps the glyphs behind it from colliding; the button's
+        default `opacity-70` is overridden because it made that backdrop see-
+        through too, and the right padding on the code lets the end of a long
+        line scroll clear of it.
       */}
+      {/* A short fade under the button, so a line that runs beneath it on a
+          narrow screen fades out rather than reappearing on its far side. */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute right-0 z-[5] w-16 bg-gradient-to-l from-card from-55% to-transparent",
+          title ? "top-10 bottom-0" : "inset-y-0",
+        )}
+      />
       <CopyButton
         value={code}
         className={cn(
-          "bg-card/85 backdrop-blur-sm hover:bg-accent",
+          "border border-border/70 bg-card text-muted-foreground opacity-100 shadow-subtle hover:bg-accent hover:text-foreground",
+          isShell && !title ? "top-1/2 -translate-y-1/2" : null,
           title && "top-12",
         )}
       />
 
       <div
         className={cn(
-          "overflow-auto text-sm [&_pre]:!bg-transparent [&_pre]:p-4",
+          "overflow-auto text-sm [&_pre]:!bg-transparent [&_pre]:p-4 [&_pre]:pr-14",
           isShell && "[&_pre]:py-3.5",
         )}
         style={{ maxHeight }}

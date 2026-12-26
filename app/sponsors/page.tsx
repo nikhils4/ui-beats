@@ -64,7 +64,7 @@ export default async function SponsorsPage() {
           <p className="rounded-full border border-border/70 bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
             Open source · MIT licensed
           </p>
-          <h1 className="mt-7 pb-[0.12em] text-5xl leading-[1.05] font-extrabold tracking-tighter text-balance sm:text-6xl">
+          <h1 className="mt-7 pb-[0.12em] text-5xl leading-[1.05] font-extrabold tracking-[-0.03em] text-balance sm:text-6xl">
             Back <span className="text-gradient">UI Beats</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-balance text-muted-foreground">
@@ -132,7 +132,7 @@ export default async function SponsorsPage() {
           <p className={eyebrow}>Backed by</p>
           <h2
             id="backers"
-            className="mt-3 text-3xl font-bold tracking-tighter text-balance sm:text-4xl"
+            className="mt-3 text-3xl font-bold tracking-[-0.03em] text-balance sm:text-4xl"
           >
             {wall.length > 0
               ? "The companies keeping it running"
@@ -226,7 +226,7 @@ export default async function SponsorsPage() {
           <p className={eyebrow}>Where you are credited</p>
           <h2
             id="placements"
-            className="mt-3 max-w-2xl text-3xl font-bold tracking-tighter text-balance sm:text-4xl"
+            className="mt-3 max-w-2xl text-3xl font-bold tracking-[-0.03em] text-balance sm:text-4xl"
           >
             Your name where React developers already look
           </h2>
@@ -261,7 +261,7 @@ export default async function SponsorsPage() {
             borderWidth={1}
           >
             <div className="px-6 py-16 text-center sm:px-12">
-              <h2 className="text-3xl font-bold tracking-tighter text-balance sm:text-4xl">
+              <h2 className="text-3xl font-bold tracking-[-0.03em] text-balance sm:text-4xl">
                 Put your logo on the wall
               </h2>
               <p className="mx-auto mt-4 max-w-md leading-relaxed text-balance text-muted-foreground">

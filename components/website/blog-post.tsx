@@ -12,12 +12,12 @@ export default function BlogPost({
   post: Post;
 }) {
   return (
-    <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <header className="mt-16 mb-16">
-        <h1 className="mb-4 text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
+    <article className="mx-auto max-w-3xl px-4 pb-24 sm:px-6 lg:px-8">
+      <header className="mt-12 mb-12 sm:mt-16">
+        <h1 className="mb-5 text-4xl leading-[1.05] font-bold tracking-[-0.03em] text-balance sm:text-[3.25rem]">
           {post.title}
         </h1>
-        <p className="mb-8 text-xl leading-relaxed text-muted-foreground">
+        <p className="mb-8 text-lg leading-relaxed text-muted-foreground sm:text-xl">
           {post.description}
         </p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -49,7 +49,7 @@ export default function BlogPost({
             height={630}
             priority
             sizes="(max-width: 1024px) 100vw, 1024px"
-            className="h-auto w-full rounded-lg"
+            className="h-auto w-full rounded-2xl border"
           />
         </div>
       ) : null}

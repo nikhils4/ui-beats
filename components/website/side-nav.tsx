@@ -30,7 +30,7 @@ import { GitHubIcon } from "@/components/icons";
 import { siteConfig } from "@/lib/site";
 import { ModeToggle } from "./ui-theme-toggle";
 import { CommandMenu } from "./command-menu";
-import { SponsorStrip } from "./sponsor-strip";
+import { BACKERS } from "@/config/sponsors";
 import { cn } from "@/lib/utils";
 
 export const SideNav = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
@@ -149,8 +149,10 @@ export const SideNav = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
         ) : null}
       </SidebarHeader>
 
+      {/* The fade at the foot says the list carries on under the footer,
+          where a hard cut read as the last item being clipped by accident. */}
       <SidebarContent
-        className="space-y-2"
+        className="space-y-2 [mask-image:linear-gradient(to_bottom,black_calc(100%-2.5rem),transparent)] pb-6"
         style={{
           marginLeft: state === "expanded" ? "12px" : "4px",
           marginRight: state === "expanded" ? "12px" : "4px",
@@ -223,8 +225,14 @@ export const SideNav = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
                         }}
                       >
                         {Icon && <Icon />}
-                        {title}
-                        <span className="ml-auto flex items-center gap-1">
+                        {/* Hidden in the icon rail. The button there is 32px
+                            square with its overflow clipped, so the label
+                            and count showed as a sliver of cut-off glyphs
+                            beside every icon. */}
+                        <span className="truncate group-data-[collapsible=icon]:hidden">
+                          {title}
+                        </span>
+                        <span className="ml-auto flex items-center gap-1 group-data-[collapsible=icon]:hidden">
                           <span className="rounded-full bg-sidebar-accent px-1.5 py-0.5 text-[10px] leading-none font-medium text-muted-foreground tabular-nums">
                             {subItems.length}
                           </span>
@@ -240,7 +248,7 @@ export const SideNav = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
                           <SidebarMenuSubButton
                             asChild
                             isActive={pathname === path}
-                            className="text-xs transition-colors data-[active=true]:bg-brand/10 data-[active=true]:font-medium data-[active=true]:text-brand"
+                            className="text-[13px] text-muted-foreground transition-colors hover:text-foreground data-[active=true]:bg-brand/10 data-[active=true]:font-medium data-[active=true]:text-brand"
                           >
                             <Link
                               href={path}
@@ -268,18 +276,8 @@ export const SideNav = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
         </SidebarMenu>
       </SidebarContent>
 
-      <SidebarFooter className="px-2 py-4">
-        {state === "expanded" ? (
-          <div className="px-1 pb-1 text-xs text-muted-foreground">
-            <SponsorStrip acceptedOnly />
-            <Link
-              href="/sponsors"
-              className="mt-1 inline-block underline-offset-4 hover:text-foreground hover:underline"
-            >
-              Become a sponsor
-            </Link>
-          </div>
-        ) : null}
+      <SidebarFooter className="gap-3 border-t border-sidebar-border p-3">
+        {state === "expanded" ? <SidebarSponsors /> : null}
         <div className="flex w-full items-center gap-2">
           {state === "expanded" ? <ModeToggle variant="outline" /> : null}
           {/*
@@ -313,3 +311,56 @@ export const SideNav = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
     </Sidebar>
   );
 };
+
+/**
+ * The sidebar's credit to its backers, as one centred card.
+ *
+ * It used to reuse the footer's inline credit line, which at sidebar width
+ * wrapped "Error monitoring sponsored by" onto two lines with the logo pushed
+ * to the far edge, and left "Become a sponsor" hanging underneath on its own.
+ * Stacked and centred, each backer reads as label, then logo, at any width.
+ * Only accepted backers show here, the same rule as the sponsors wall.
+ */
+function SidebarSponsors() {
+  const backers = BACKERS.filter((backer) => backer.accepted);
+
+  return (
+    <div className="flex flex-col items-center gap-2 rounded-xl border border-sidebar-border bg-background/40 px-3 py-3 text-center">
+      {backers.map((backer) => (
+        <a
+          key={backer.name}
+          href={backer.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex flex-col items-center gap-1.5"
+        >
+          <span className="text-[11px] leading-none text-muted-foreground">
+            {backer.role}
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground/85 transition-colors group-hover:text-foreground">
+            {backer.logo ? (
+              // A backer's own file from `public/`, at a size `next/image`
+              // would only add a loader round trip to.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={backer.logo}
+                alt=""
+                className={cn(
+                  "h-4 w-auto",
+                  backer.darkLogoWhite && "dark:brightness-0 dark:invert",
+                )}
+              />
+            ) : null}
+            {backer.name}
+          </span>
+        </a>
+      ))}
+      <Link
+        href="/sponsors"
+        className="text-[11px] font-medium text-brand transition-opacity hover:opacity-80"
+      >
+        Become a sponsor
+      </Link>
+    </div>
+  );
+}

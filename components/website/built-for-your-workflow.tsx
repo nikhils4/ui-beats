@@ -27,7 +27,7 @@ export function BuiltForYourWorkflow() {
             <span className="flex size-10 items-center justify-center rounded-lg border border-brand/20 bg-brand-subtle text-brand">
               <Bot className="size-5" />
             </span>
-            <h3 className="mt-5 font-wide text-xl font-extrabold tracking-[-0.02em] uppercase">
+            <h3 className="mt-5 font-wide text-2xl font-bold tracking-[-0.03em]">
               Your agent knows the catalogue
             </h3>
             <p className="mt-2.5 leading-relaxed text-muted-foreground">
@@ -57,7 +57,7 @@ export function BuiltForYourWorkflow() {
             <span className="flex size-10 items-center justify-center rounded-lg border border-brand/20 bg-brand-subtle text-brand">
               <SlidersHorizontal className="size-5" />
             </span>
-            <h3 className="mt-5 font-wide text-xl font-extrabold tracking-[-0.02em] uppercase">
+            <h3 className="mt-5 font-wide text-2xl font-bold tracking-[-0.03em]">
               Every prop is a dial
             </h3>
             <p className="mt-2.5 leading-relaxed text-muted-foreground">

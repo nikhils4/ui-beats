@@ -50,7 +50,7 @@ export function Header({ stars = 0 }: { stars?: number }) {
       className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/75 backdrop-blur-xl"
     >
       {showScrollProgress ? <ScrollProgress /> : null}
-      <div className="mx-auto flex h-16 max-w-(--breakpoint-2xl) items-center gap-6 px-4 md:px-8">
+      <div className="mx-auto flex h-16 max-w-(--breakpoint-xl) items-center gap-6 px-4 md:px-8">
         <Link className="flex shrink-0 items-center" href="/">
           <BrandLockup />
           <span className="sr-only">{siteConfig.name} home</span>
@@ -62,7 +62,7 @@ export function Header({ stars = 0 }: { stars?: number }) {
               key={href}
               href={href}
               className={cn(
-                "rounded-full px-3 py-1.5 eyebrow transition-colors",
+                "rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors",
                 pathname.startsWith(match)
                   ? "bg-accent text-foreground"
                   : "hover:bg-accent/60 hover:text-foreground",

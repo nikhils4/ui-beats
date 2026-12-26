@@ -46,6 +46,7 @@ import Timeline from "./component/timeline.content";
 import Terminal from "./component/terminal.content";
 import ComparisonSlider from "./component/comparison-slider.content";
 import ProgressRing from "./component/progress-ring.content";
+import AudioVisualizer from "./component/audio-visualizer.content";
 import NumberTicker from "./text/number-ticker.content";
 import ScrollReveal from "./text/scroll-reveal.content";
 import GravityTextSwap from "./text/gravity-text-swap.content";
@@ -111,6 +112,7 @@ export const componentConfigs: ComponentConfig[] = [
   Terminal,
   ComparisonSlider,
   ProgressRing,
+  AudioVisualizer,
   NumberTicker,
   ScrollReveal,
   GravityTextSwap,

@@ -51,8 +51,11 @@ const nextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           {
+            // The microphone is allowed for this site's own pages only, so the
+            // Audio Visualizer demo can ask for it. The browser still prompts
+            // the visitor, and embedded third-party frames stay blocked.
             key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
+            value: "camera=(), microphone=(self), geolocation=()",
           },
         ],
       },

@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import AudioVisualizerUsage from "@/components/usage/component/audio-visualizer.usage";
+import AudioVisualizerPlayground from "@/components/playground/component/audio-visualizer.playground";
 
 /**
  * The docs demo's microphone toggle.
@@ -112,5 +113,67 @@ describe("audio visualizer mic toggle", () => {
     expect(screen.getByRole("status")).toHaveTextContent(
       "Couldn't use your microphone.",
     );
+  });
+});
+
+/** Lets the harness's deferred release run. */
+const nextTick = () =>
+  act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+
+describe("studio harness mic", () => {
+  /*
+   * The studio keys the harness by its generated snippet, so every control
+   * change unmounts it and mounts a fresh one.
+   */
+  it("keeps the mic through a remount, as when a control changes", async () => {
+    const mic = deferredMic();
+    const first = render(<AudioVisualizerPlayground values={{}} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Try it with your mic" }),
+    );
+    const { stream, track } = fakeStream();
+    await act(async () => mic.answer(0, stream));
+
+    first.unmount();
+    render(<AudioVisualizerPlayground values={{ barCount: 64 }} />);
+    await nextTick();
+
+    expect(track.stop).not.toHaveBeenCalled();
+    expect(
+      screen.getByRole("button", { name: "Stop microphone" }),
+    ).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Stop microphone" }));
+    expect(track.stop).toHaveBeenCalled();
+  });
+
+  it("releases the mic once the studio closes", async () => {
+    const mic = deferredMic();
+    const view = render(<AudioVisualizerPlayground values={{}} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Try it with your mic" }),
+    );
+    const { stream, track } = fakeStream();
+    await act(async () => mic.answer(0, stream));
+
+    view.unmount();
+    await nextTick();
+    expect(track.stop).toHaveBeenCalled();
+  });
+
+  it("stops a mic granted after the studio closed", async () => {
+    const mic = deferredMic();
+    const view = render(<AudioVisualizerPlayground values={{}} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Try it with your mic" }),
+    );
+    view.unmount();
+    await nextTick();
+
+    const { stream, track } = fakeStream();
+    await act(async () => mic.answer(0, stream));
+    expect(track.stop).toHaveBeenCalled();
   });
 });

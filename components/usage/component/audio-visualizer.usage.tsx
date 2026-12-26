@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import { AudioVisualizer } from "@/components/demo/component/audio-visualizer";
 
 const AudioVisualizerUsage = () => {
@@ -11,6 +12,9 @@ const AudioVisualizerUsage = () => {
   // Bumped on unmount, so a permission prompt answered after the demo has
   // gone releases its microphone instead of leaving it running.
   const request = useRef(0);
+  // With reduced motion the visualizer draws one still frame, so a live mic
+  // would only ever show a flat row. The button is not offered then.
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(
     () => () => {
@@ -59,21 +63,25 @@ const AudioVisualizerUsage = () => {
   return (
     <div className="flex w-full max-w-lg flex-col items-center gap-3 px-6">
       <AudioVisualizer source={stream} className="h-48" />
-      <button
-        type="button"
-        onClick={toggle}
-        disabled={pending}
-        className="rounded-full border bg-card px-4 py-1.5 text-sm font-medium transition-colors hover:bg-accent disabled:opacity-60"
-      >
-        {stream
-          ? "Stop microphone"
-          : pending
-            ? "Waiting for your mic…"
-            : "Try it with your mic"}
-      </button>
-      <p role="status" className="text-xs text-muted-foreground">
-        {failed ? "Couldn't use your microphone." : null}
-      </p>
+      {prefersReducedMotion ? null : (
+        <>
+          <button
+            type="button"
+            onClick={toggle}
+            disabled={pending}
+            className="rounded-full border bg-card px-4 py-1.5 text-sm font-medium transition-colors hover:bg-accent disabled:opacity-60"
+          >
+            {stream
+              ? "Stop microphone"
+              : pending
+                ? "Waiting for your mic…"
+                : "Try it with your mic"}
+          </button>
+          <p role="status" className="text-xs text-muted-foreground">
+            {failed ? "Couldn't use your microphone." : null}
+          </p>
+        </>
+      )}
     </div>
   );
 };

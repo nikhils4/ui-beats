@@ -216,6 +216,10 @@ const previews: Record<string, PreviewComponent> = {
     () => import("@/components/usage/component/progress-ring.usage"),
     { loading },
   ),
+  "component/audio-visualizer": dynamic(
+    () => import("@/components/usage/component/audio-visualizer.usage"),
+    { loading },
+  ),
   "text/gravity-text-swap": dynamic(
     () => import("@/components/usage/text/gravity-text-swap.usage"),
     { loading },

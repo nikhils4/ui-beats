@@ -169,6 +169,11 @@ export const playgroundHarnesses: Record<
     () => import("@/components/playground/component/progress-ring.playground"),
     { loading },
   ),
+  "component/audio-visualizer": dynamic(
+    () =>
+      import("@/components/playground/component/audio-visualizer.playground"),
+    { loading },
+  ),
   "text/gravity-text-swap": dynamic(
     () => import("@/components/playground/text/gravity-text-swap.playground"),
     { loading },

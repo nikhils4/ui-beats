@@ -152,7 +152,15 @@ export default async function SponsorsPage() {
                     // A backer's own file from `public/`, at a size
                     // `next/image` would only add a loader round trip to.
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={backer.logo} alt="" className="h-12 w-auto" />
+                    <img
+                      src={backer.logo}
+                      alt=""
+                      className={
+                        backer.darkLogoWhite
+                          ? "h-12 w-auto dark:brightness-0 dark:invert"
+                          : "h-12 w-auto"
+                      }
+                    />
                   ) : null}
                   <span>
                     <span className="block text-lg font-semibold">

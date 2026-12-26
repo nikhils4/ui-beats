@@ -103,7 +103,7 @@ export function HeroSection({
             the descender off "pulse"'s p. */}
         <motion.h1
           variants={itemVariants}
-          className="mt-8 font-wide text-[clamp(1.85rem,6.1vw,5.6rem)] leading-[0.92] font-black tracking-[-0.045em] text-balance uppercase"
+          className="mt-8 max-w-5xl font-wide text-[clamp(2.6rem,6.8vw,6rem)] leading-[0.98] font-bold tracking-[-0.032em] text-balance"
         >
           Animated React components with a{" "}
           <span className="text-signal-gradient pb-[0.08em]">pulse.</span>
@@ -111,14 +111,14 @@ export function HeroSection({
 
         <motion.div
           variants={itemVariants}
-          className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end"
+          className="mt-7 flex flex-col gap-7"
         >
-          <p className="max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-xl">
             {componentCount} components you install as source, not as a package.
             Copy, paste, ship, then change anything.
           </p>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:justify-end">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button
               size="lg"
               asChild
@@ -129,7 +129,10 @@ export function HeroSection({
                 <ArrowRight className="size-4" />
               </Link>
             </Button>
-            <div className="relative min-w-0 sm:w-[24rem]">
+            {/* Wide enough for the whole command on a laptop. At 24rem it was
+                cut to "https://uibeats.co…", so the one thing worth copying
+                could not be read before copying it. */}
+            <div className="relative min-w-0 sm:max-w-[36rem] sm:flex-1">
               <div className="flex items-center gap-3 overflow-hidden rounded-full border border-border bg-card/60 py-3 pr-12 pl-5 backdrop-blur">
                 <span aria-hidden="true" className="text-signal select-none">
                   $

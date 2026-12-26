@@ -72,10 +72,11 @@ test.describe("component page", () => {
       page.getByRole("heading", { name: "Flip Card", level: 1 }),
     ).toBeVisible();
 
-    // Props table is prerendered, not fetched after hydration.
+    // Props are prerendered, not fetched after hydration. Wide screens get a
+    // table and narrow ones a list of cards; exactly one of them is shown.
     await expect(
-      page.getByRole("cell", { name: "flipDirection" }),
-    ).toBeVisible();
+      page.getByText("flipDirection", { exact: true }).locator("visible=true"),
+    ).toHaveCount(1);
 
     await expect(
       page.getByText("npx shadcn@latest add", { exact: false }).first(),
@@ -108,13 +109,13 @@ test.describe("component page", () => {
     /*
      * On mobile the sidebar is an off-canvas Sheet that is not rendered at all
      * until it is opened: the links are absent from the DOM, not merely
-     * hidden. Tapping the trigger is the real mobile navigation path, so open
-     * it rather than skipping the project.
+     * hidden. Tapping the menu button in the phone top bar is the real mobile
+     * navigation path, so open it rather than skipping the project.
      */
     const link = page.getByRole("link", { name: "Fade In", exact: true });
 
     if ((await link.count()) === 0) {
-      await page.getByRole("button", { name: /toggle sidebar/i }).click();
+      await page.getByRole("button", { name: /open the docs menu/i }).click();
     }
 
     await link.click();

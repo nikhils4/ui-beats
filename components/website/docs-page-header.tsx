@@ -34,7 +34,7 @@ export function DocsPageHeader({
       {eyebrow ? <div className="mb-3">{eyebrow}</div> : null}
 
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="scroll-m-20 text-3xl font-bold tracking-tighter text-balance sm:text-4xl">
+        <h1 className="scroll-m-20 text-3xl font-bold tracking-[-0.03em] text-balance sm:text-4xl">
           {title}
         </h1>
         {badge}

@@ -53,10 +53,10 @@ export function Footer() {
   // sandwiched between two tinted blocks. Pages own their bottom spacing.
   return (
     <footer className="border-t bg-muted/20">
-      <div className="mx-auto max-w-(--breakpoint-2xl) px-4 py-14 md:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <p className="font-wide text-base font-extrabold tracking-[-0.02em] uppercase">
+      <div className="mx-auto max-w-(--breakpoint-xl) px-4 py-14 md:px-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="col-span-2 lg:col-span-1">
+            <p className="font-wide text-xl font-extrabold tracking-[-0.04em]">
               {siteConfig.name}
             </p>
             <p className="mt-2 max-w-56 text-sm leading-relaxed text-muted-foreground">
@@ -102,13 +102,19 @@ export function Footer() {
             Decorative: the name is already in the column above. */}
         <p
           aria-hidden="true"
-          className="mt-16 overflow-hidden font-wide text-[clamp(2.75rem,16.5vw,15.5rem)] leading-[0.8] font-black tracking-[-0.06em] whitespace-nowrap text-foreground/[0.07] uppercase select-none"
+          className="mt-16 overflow-hidden text-center font-wide text-[clamp(4.5rem,23.5vw,21.5rem)] leading-[0.82] font-extrabold tracking-[-0.04em] whitespace-nowrap text-foreground/[0.07] select-none"
         >
           UI Beats
         </p>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t pt-6 text-sm text-muted-foreground sm:flex-row">
-          <p>
+        {/*
+          Three equal tracks with the credits in the middle one, so the
+          credits sit on the page's centre line whatever the side texts
+          measure. A plain `justify-between` row centred the gap, not the
+          credits, which put them visibly right of centre.
+        */}
+        <div className="mt-10 flex flex-col items-center gap-4 border-t pt-6 text-center text-sm text-muted-foreground lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-8 lg:text-left">
+          <p className="lg:justify-self-start">
             Crafted by{" "}
             <a
               className="font-medium text-foreground underline-offset-4 hover:underline"
@@ -120,8 +126,8 @@ export function Footer() {
             </a>
             , for the web.
           </p>
-          <SponsorStrip className="justify-center" />
-          <p>MIT Licensed</p>
+          <SponsorStrip className="justify-center gap-x-6" />
+          <p className="lg:justify-self-end">MIT licensed</p>
         </div>
       </div>
     </footer>

@@ -29,7 +29,9 @@ export function BlogList({ posts, categories }: BlogListProps) {
       <div
         role="group"
         aria-label="Filter posts by category"
-        className="mb-12 flex flex-wrap justify-center gap-2"
+        // One swipeable row on phones, where nine wrapped chips took three
+        // lines before the first post; wrapped and centred from `sm` up.
+        className="-mx-4 mb-10 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0"
       >
         {categories.map((category) => (
           <Button
@@ -37,7 +39,7 @@ export function BlogList({ posts, categories }: BlogListProps) {
             onClick={() => setActiveCategory(category)}
             variant={activeCategory === category ? "default" : "outline"}
             aria-pressed={activeCategory === category}
-            className="rounded-full px-4 py-1 text-xs transition-transform hover:scale-105"
+            className="shrink-0 rounded-full px-4 py-1 text-xs"
           >
             {category}
           </Button>

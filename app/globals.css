@@ -198,10 +198,9 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   /* Fonts are wired up from next/font in app/layout.tsx. */
-  --font-sans:
-    var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), var(--font-instrument-sans), sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist), sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -284,8 +283,9 @@
     @apply bg-background font-sans text-foreground;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    /* Slightly tighter default tracking suits Instrument Sans at UI sizes. */
-    letter-spacing: -0.011em;
+    /* Geist is drawn a touch loose for UI sizes; this tightens it slightly. */
+    letter-spacing: -0.006em;
+    font-feature-settings: "ss01", "cv11";
   }
 
   h1,
@@ -293,7 +293,8 @@
   h3,
   h4 {
     @apply font-display;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
+    font-weight: 700;
   }
 
   /* One consistent, brand-tinted focus ring everywhere. */
@@ -368,23 +369,23 @@
   background-size: 20px 20px;
 }
 
-/* The wide cut of Archivo, for display lines set like hardware labels. */
+/* Display lines: the big headlines and the wordmark. The name is kept from
+   the wide-Archivo era so the call sites read the same. */
 @utility font-wide {
   /* The next/font variables directly. `--font-display` and `--font-mono` live
      in `@theme inline`, which inlines them into Tailwind's own utilities and
      emits no runtime variable, so `var(--font-display)` here would be empty
      and fall back to the body face. */
-  font-family: var(--font-archivo), var(--font-instrument-sans), sans-serif;
-  font-stretch: 125%;
-  font-variation-settings: "wdth" 125;
+  font-family: var(--font-bricolage), var(--font-geist), sans-serif;
+  font-optical-sizing: auto;
 }
 
 /* Track-number labels: mono, spaced, quiet. */
 @utility eyebrow {
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.6875rem;
   line-height: 1rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted-foreground);
 }

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Archivo, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Toaster } from "sonner";
 import "./globals.css";
@@ -12,35 +12,31 @@ import { siteConfig, absoluteUrl } from "@/lib/site";
 /*
  * Type pairing.
  *
- * Archivo carries the headings. Its width axis runs from 62% to 125%, so the
- * same family sets the wide, mixing-desk display lines (`font-wide`) and
- * ordinary headings, without a second display face to load. Instrument Sans
- * handles UI and body text, where it stays quiet and legible at 14-17px.
- * JetBrains Mono is the code face and the voice of every label: a true 1/l/I
- * distinction and a slashed zero, which matter in a library people read
- * snippets from.
+ * Bricolage Grotesque sets the headlines. Its optical-size axis tightens the
+ * letterforms as the size grows, so one family carries both the big display
+ * lines and ordinary section headings. Geist handles UI and body text: even,
+ * open and very legible at 13-17px. Geist Mono is the code face and the voice
+ * of the small labels, drawn to sit beside Geist at the same x-height.
  *
  * All three are variable fonts, self-hosted by next/font at build time, so
- * there is no external request. The fallback metrics next/font generates
- * match Archivo at its normal width, so lines set in `font-wide` can still
- * reflow slightly on a slow connection before the font arrives.
+ * there is no external request.
  */
-const fontDisplay = Archivo({
+const fontDisplay = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-archivo",
+  variable: "--font-bricolage",
   display: "swap",
-  axes: ["wdth"],
+  axes: ["opsz"],
 });
 
-const fontSans = Instrument_Sans({
+const fontSans = Geist({
   subsets: ["latin"],
-  variable: "--font-instrument-sans",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const fontMono = JetBrains_Mono({
+const fontMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 

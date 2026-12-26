@@ -28,7 +28,7 @@ export function FinalCta({ componentCount }: { componentCount: number }) {
           <span aria-hidden="true" className="h-px w-8 bg-border" />
           Start here
         </p>
-        <h2 className="mt-6 font-wide text-[clamp(2.2rem,6.2vw,5.6rem)] leading-[0.92] font-black tracking-[-0.045em] uppercase">
+        <h2 className="mt-6 font-wide text-[clamp(2.75rem,6.8vw,6rem)] leading-[0.98] font-bold tracking-[-0.032em]">
           Drop the{" "}
           <span className="text-signal-gradient pb-[0.08em]">needle.</span>
         </h2>
@@ -97,7 +97,7 @@ export function FinalCta({ componentCount }: { componentCount: number }) {
             href="/sponsors"
             className="eyebrow text-foreground/70 transition-colors hover:text-foreground"
           >
-            Back UI Beats <span aria-hidden="true">→</span>
+            Become a backer <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>

@@ -17,7 +17,7 @@ interface SectionHeadProps {
  * The heading every home-page section opens with.
  *
  * Set like a tracklist: a number, a hairline and a mono label, then the title
- * in the wide cut of Archivo. One component so the running order stays
+ * in the display face. One component so the running order stays
  * consistent; four hand-built headers had already drifted apart in size,
  * colour and spacing.
  */
@@ -42,7 +42,7 @@ export function SectionHead({
           <span aria-hidden="true" className="h-px w-8 bg-border" />
           {label}
         </p>
-        <h2 className="mt-5 font-wide text-2xl leading-[0.98] font-extrabold tracking-[-0.03em] text-balance uppercase sm:text-4xl">
+        <h2 className="mt-5 font-wide text-[2rem] leading-[1.02] font-bold tracking-[-0.03em] text-balance sm:text-5xl">
           {title}
         </h2>
         {description ? (

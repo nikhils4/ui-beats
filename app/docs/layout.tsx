@@ -4,6 +4,7 @@ import { BookOpen, Bug, Lightbulb } from "lucide-react";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { SideNav } from "@/components/website/side-nav";
 import { DocsToc } from "@/components/website/docs-toc";
+import { DocsMobileBar } from "@/components/website/docs-mobile-bar";
 import { ShowcaseCard } from "@/components/website/showcase-card";
 import { SupportToast } from "@/components/website/support-toast";
 import { siteConfig } from "@/lib/site";
@@ -45,9 +46,10 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
       <div className="flex min-h-svh w-full">
         <SideNav />
 
-        <div className="flex min-w-0 flex-1 justify-center">
+        <div className="flex min-w-0 flex-1 flex-col items-center">
+          <DocsMobileBar />
           <div className="flex w-full max-w-(--breakpoint-2xl) min-w-0 gap-8 px-4 md:px-8">
-            <main className="min-w-0 flex-1 py-8 lg:py-10">
+            <main className="min-w-0 flex-1 py-6 md:py-8 lg:py-10">
               <div className="mx-auto w-full max-w-3xl min-w-0">{children}</div>
             </main>
 

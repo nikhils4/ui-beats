@@ -118,7 +118,7 @@ export function BrandLockup({ className, markOnly = false }: BrandLockupProps) {
     <span className={cn("group flex shrink-0 items-center gap-2", className)}>
       <BeatsMark className="size-7" />
       {markOnly ? null : (
-        <span className="font-wide text-[15px] font-extrabold tracking-[-0.02em] uppercase">
+        <span className="font-wide text-[17px] leading-none font-extrabold tracking-[-0.025em]">
           UI Beats
         </span>
       )}

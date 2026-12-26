@@ -48,18 +48,45 @@ export function PropsTable({ props }: { props: ComponentProp[] }) {
 
   return (
     <div className="min-w-0">
-      {/* The table scrolls inside this box rather than widening the page. */}
-      <div className="relative w-full max-w-full overflow-hidden rounded-xl border bg-card shadow-subtle">
-        {/*
-          On a phone the table is always wider than the screen, and a hard clip
-          at the border gives no hint that the last two columns exist. The fade
-          reads as "there is more this way".
-        */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-card to-transparent md:hidden"
-        />
-        <Table className="min-w-[44rem]">
+      {/*
+        Narrow columns (phones, tablets) get one card per prop. A four-column table is wider than
+        them, so it scrolled sideways and hid the default and the
+        description, which are the two columns people come for.
+      */}
+      <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-subtle lg:hidden">
+        {rows.map((row) => (
+          <li key={row.prop} className="space-y-2 px-4 py-3.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <code className="font-mono text-[13px] font-medium text-brand">
+                {row.prop}
+                {row.required ? (
+                  <>
+                    <span aria-hidden="true" className="text-destructive">
+                      *
+                    </span>
+                    <span className="sr-only"> (required)</span>
+                  </>
+                ) : null}
+              </code>
+              {row.hasDefault ? (
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  default{" "}
+                  <span className="rounded-md border bg-muted/60 px-1.5 py-0.5 break-all text-foreground/80">
+                    {row.defaultValue}
+                  </span>
+                </span>
+              ) : null}
+            </div>
+            <p className="font-mono text-xs break-words text-muted-foreground">
+              {row.type}
+            </p>
+            <p className="text-sm leading-relaxed">{row.description}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div className="relative hidden w-full max-w-full overflow-x-auto rounded-xl border bg-card shadow-subtle lg:block">
+        <Table className="min-w-[40rem]">
           <TableHeader>
             <TableRow className="hover:bg-transparent">
               <TableHead className="w-[22%] px-4 text-xs tracking-wide uppercase">

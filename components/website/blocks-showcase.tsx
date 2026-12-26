@@ -69,7 +69,7 @@ export function BlocksShowcase() {
                 >
                   B{String(index + 1).padStart(2, "0")}
                 </span>
-                <p className="mt-2 flex items-center gap-1.5 font-wide text-lg font-extrabold tracking-[-0.02em] uppercase">
+                <p className="mt-2 flex items-center gap-1.5 font-wide text-2xl font-bold tracking-[-0.03em]">
                   {block.title}
                   <ArrowUpRight className="size-3.5 text-brand opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
                 </p>

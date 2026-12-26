@@ -94,7 +94,10 @@ function Tile({
       <InView
         className={cn(
           "flex size-full items-center justify-center",
-          !bleed && "p-6",
+          // The label strip overlays the bottom 40px. Padding the bottom by
+          // that much centres the demo in the space above it instead of
+          // letting a tall demo run underneath the label.
+          !bleed && "px-6 pt-6 pb-11",
         )}
       >
         {children}
@@ -392,7 +395,7 @@ export function ComponentShowcase({ total }: { total: number }) {
                 height={0.92}
               />
               <div className="relative z-10 flex size-full items-center justify-center pb-6">
-                <span className="bg-gradient-to-b from-foreground to-foreground/40 bg-clip-text text-4xl font-bold tracking-tighter text-transparent">
+                <span className="bg-gradient-to-b from-foreground to-foreground/40 bg-clip-text text-4xl font-bold tracking-[-0.03em] text-transparent">
                   Ship it
                 </span>
               </div>
@@ -437,7 +440,7 @@ export function ComponentShowcase({ total }: { total: number }) {
           <Tile
             href="/docs/component/terminal"
             label="Terminal"
-            className="sm:col-span-2 sm:row-span-2 lg:col-span-2"
+            className="row-span-2 sm:col-span-2 sm:row-span-2 lg:col-span-2"
           >
             <Terminal
               lines={SESSION}
@@ -466,7 +469,7 @@ export function ComponentShowcase({ total }: { total: number }) {
             href="/docs/card/expandable-card"
             label="Expandable Card"
             interactive
-            className="sm:col-span-2 sm:row-span-2 lg:col-span-2"
+            className="row-span-2 sm:col-span-2 sm:row-span-2 lg:col-span-2"
           >
             <ExpandableCard items={CHANGELOG} duration={0.3} />
           </Tile>
@@ -489,7 +492,7 @@ export function ComponentShowcase({ total }: { total: number }) {
             <div className="relative size-full overflow-hidden bg-neutral-950">
               <Meteors count={18} color="#c4b5fd" trailLength={70} />
               <div className="relative z-10 flex size-full items-center justify-center pb-6">
-                <span className="text-2xl font-bold tracking-tighter text-white">
+                <span className="text-2xl font-bold tracking-[-0.03em] text-white">
                   Night shift
                 </span>
               </div>
@@ -500,7 +503,7 @@ export function ComponentShowcase({ total }: { total: number }) {
             href="/docs/card/card-stack"
             label="Card Stack"
             interactive
-            className="sm:col-span-2 sm:row-span-2 lg:col-span-2"
+            className="row-span-2 sm:col-span-2 sm:row-span-2 lg:col-span-2"
           >
             <CardStack autoplay={3600} className="h-32 w-full max-w-[15rem]">
               {QUOTES.map(({ quote, who }) => (
@@ -519,7 +522,7 @@ export function ComponentShowcase({ total }: { total: number }) {
           <Tile
             href="/docs/animation/animated-list"
             label="Animated List"
-            className="sm:col-span-2 sm:row-span-2 lg:col-span-2"
+            className="row-span-2 sm:col-span-2 sm:row-span-2 lg:col-span-2"
           >
             <AnimatedList delay={1500} max={3} className="max-w-[15rem]">
               {FEED.map(({ icon: Icon, title, meta, tone }) => (
@@ -609,7 +612,7 @@ export function ComponentShowcase({ total }: { total: number }) {
             interactive
             className="sm:col-span-2 lg:col-span-2"
           >
-            <AvatarStack avatars={TEAM} max={4} size={44} />
+            <AvatarStack avatars={TEAM} max={4} size={44} overlap={9} />
           </Tile>
 
           <Tile
@@ -631,7 +634,7 @@ export function ComponentShowcase({ total }: { total: number }) {
             href="/docs/card/tilt-card"
             label="Tilt Card"
             interactive
-            className="sm:col-span-2 sm:row-span-2 lg:col-span-2"
+            className="row-span-2 sm:col-span-2 sm:row-span-2 lg:col-span-2"
           >
             <TiltCard maxTilt={16} className="w-full max-w-[14rem]">
               <p className="text-sm font-semibold">Tilt me</p>
@@ -717,7 +720,7 @@ export function ComponentShowcase({ total }: { total: number }) {
             href="/docs/card/flip-card"
             label="Flip Card"
             interactive
-            className="sm:col-span-2 sm:row-span-2 lg:col-span-2"
+            className="row-span-2 sm:col-span-2 sm:row-span-2 lg:col-span-2"
           >
             <FlipCard
               frontContent={{ title: "Discover", subtitle: "Hover to flip" }}
@@ -788,7 +791,7 @@ export function ComponentShowcase({ total }: { total: number }) {
             href="/docs/card/glowing-card"
             label="Glowing Card"
             interactive
-            className="sm:col-span-2 sm:row-span-2 lg:col-span-2"
+            className="row-span-2 sm:col-span-2 sm:row-span-2 lg:col-span-2"
           >
             <GlowingCard width={236} height={224}>
               <div className="flex size-full flex-col justify-center p-5">
@@ -841,7 +844,7 @@ export function ComponentShowcase({ total }: { total: number }) {
             <GradientText
               text="Supercharge"
               duration={5}
-              className="text-3xl font-bold tracking-tighter"
+              className="text-3xl font-bold tracking-[-0.03em]"
             />
           </Tile>
 

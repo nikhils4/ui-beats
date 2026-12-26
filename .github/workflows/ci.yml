@@ -73,12 +73,11 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: yarn
 
-      - name: Restore Next.js cache
-        uses: actions/cache@v4
-        with:
-          path: .next/cache
-          key: ${{ runner.os }}-next-${{ hashFiles('yarn.lock') }}-${{ hashFiles('**/*.ts', '**/*.tsx') }}
-          restore-keys: ${{ runner.os }}-next-${{ hashFiles('yarn.lock') }}-
+      # No `.next/cache` restore. On Next 16.3.0 a Turbopack cache carried over
+      # from an earlier build failed this job with "next/font/google queries
+      # have exactly one entry" while a cold build of the same commit passed.
+      # A cold build costs about a minute; a red check on a good commit costs
+      # more.
 
       - run: yarn install --immutable
 

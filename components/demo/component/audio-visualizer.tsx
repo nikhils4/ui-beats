@@ -50,7 +50,9 @@ interface Live {
 
 interface Analysis {
   analyser: AnalyserNode;
-  bins: Uint8Array<ArrayBuffer>;
+  // Spelled through the method so it compiles on TypeScript before 5.7,
+  // where `Uint8Array` is not generic, and on 5.7+, where it is.
+  bins: Parameters<AnalyserNode["getByteFrequencyData"]>[0];
   sampleRate: number;
 }
 

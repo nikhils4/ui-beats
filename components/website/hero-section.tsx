@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { GitHubIcon } from "@/components/icons";
 import { CopyButton } from "@/components/website/copy-button";
-import { BorderBeam } from "@/components/demo/component/border-beam";
+import { AudioVisualizer } from "@/components/demo/component/audio-visualizer";
 import { Marquee } from "@/components/demo/component/marquee";
 import { siteConfig } from "@/lib/site";
 
@@ -27,6 +26,9 @@ const itemVariants = {
   },
 };
 
+/** The frequency ruler under the stage, like the scale on an analyser. */
+const SCALE = ["40", "100", "250", "1k", "4k", "16k"];
+
 export interface HeroComponentLink {
   title: string;
   href: string;
@@ -36,164 +38,169 @@ interface HeroSectionProps {
   componentCount: number;
   latestComponent?: string;
   latestHref?: string;
-  /** Every component, for the ticker along the bottom of the hero. */
+  /** Every component, for the tracklist along the bottom of the hero. */
   components: HeroComponentLink[];
 }
 
+/**
+ * The opening of the site, set like a mixing desk.
+ *
+ * The library's own Audio Visualizer is the hero image: a live component
+ * rather than a screenshot of one, and the clearest way to say what "UI
+ * Beats" means before anyone reads a word. With no source it plays its
+ * synthetic beat, and under reduced motion it holds one still frame.
+ *
+ * The headline keeps the words people search for ("animated React
+ * components") and lights one word in the signal ramp.
+ */
 export function HeroSection({
   componentCount,
   latestComponent,
   latestHref,
   components,
 }: HeroSectionProps) {
-  const installCommand = `npx shadcn@latest add ${siteConfig.url}/r/border-beam.json`;
+  const installCommand = `npx shadcn@latest add ${siteConfig.url}/r/audio-visualizer.json`;
 
   return (
     <section className="relative overflow-hidden">
-      {/*
-       * Ambient background, deliberately quieter than it was.
-       *
-       * This used to run three animated aurora blobs *and* a full Retro Grid
-       * horizon behind the copy. The grid is the largest tile in the showcase
-       * directly below, so the hero was paying for an expensive animation to
-       * duplicate the section that follows it, and the headline had to compete
-       * with all of it. Two soft washes and the masked grid leave the words as
-       * the loudest thing on the screen; the Border Beam on the install line
-       * is the one piece of motion that stays, because it points at the thing
-       * people came to copy.
-       */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_55%_45%_at_50%_35%,black,transparent)] opacity-[0.3]" />
-        <div className="absolute top-[-14rem] left-1/2 size-[34rem] -translate-x-1/2 animate-aurora rounded-full bg-brand/15 blur-[120px]" />
-        <div className="absolute top-[2rem] right-[10%] size-[20rem] animate-aurora rounded-full bg-accent-pink/10 blur-[110px] [animation-delay:-8s]" />
+        <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,black,transparent)] opacity-[0.22]" />
+        <div className="absolute bottom-[-18rem] left-1/2 h-[30rem] w-[60rem] -translate-x-1/2 rounded-[100%] bg-brand/20 blur-[140px]" />
+        <div className="absolute right-[8%] bottom-[-10rem] h-[18rem] w-[26rem] rounded-full bg-accent-pink/15 blur-[120px]" />
       </div>
 
       <motion.div
-        className="relative mx-auto flex max-w-3xl flex-col items-center px-6 pt-20 pb-14 text-center md:pt-28"
+        className="relative mx-auto max-w-(--breakpoint-xl) px-4 pt-14 pb-10 md:px-8 md:pt-20"
         initial="hidden"
         animate="visible"
         variants={containerVariants}
       >
-        {latestComponent && latestHref ? (
-          <motion.div variants={itemVariants}>
+        {/* Status strip: what is on, how much there is, what just landed. */}
+        <motion.div
+          variants={itemVariants}
+          className="flex flex-wrap items-center gap-x-5 gap-y-2 eyebrow"
+        >
+          <span className="inline-flex items-center gap-2 text-foreground">
+            <span className="size-1.5 animate-led rounded-full bg-signal shadow-[0_0_10px_var(--signal)] motion-reduce:animate-none" />
+            On air
+          </span>
+          <span className="tabular-nums">{componentCount} components</span>
+          <span>MIT licensed</span>
+          {latestComponent && latestHref ? (
             <Link
               href={latestHref}
-              className="group inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 py-1 pr-3 pl-1 text-sm shadow-subtle backdrop-blur transition-colors hover:border-brand/40"
+              className="group inline-flex items-center gap-1.5 text-foreground/80 transition-colors hover:text-foreground"
             >
-              <span className="inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold text-brand-foreground">
-                <Sparkles className="size-3" />
-                New
-              </span>
-              <span className="text-muted-foreground transition-colors group-hover:text-foreground">
-                {latestComponent}
-              </span>
-              <ArrowRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+              <span className="text-signal">New</span>
+              {latestComponent}
+              <ArrowUpRight className="size-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
-          </motion.div>
-        ) : null}
-
-        {/*
-          The headline now says what the thing is.
-          "Supercharge your UI" is the brand line and it stays in the logo and
-          the title tag, but as an <h1> it competed for a phrase nobody
-          searches. This one leads with the words people actually type and
-          states the differentiator in the same breath.
-
-          `leading-[0.95]` clipped the descenders on "g" and "y": with
-          `background-clip: text` the glyphs are painted by the element's
-          background, which only covers the padding box, so any part of a glyph
-          outside that box has nothing to paint it. Hence the room and padding.
-        */}
-        <motion.h1
-          variants={itemVariants}
-          className="mt-7 pb-[0.12em] text-5xl leading-[1.05] font-extrabold tracking-tighter text-balance sm:text-6xl"
-        >
-          Animated React components{" "}
-          <span className="text-gradient">you own</span>
-        </motion.h1>
-
-        {/*
-          Six words.
-          This carried a full sentence explaining that you can edit the code
-          after copying it, which is the same claim the headline already makes
-          and the install line below demonstrates. The hero's job is to land
-          the idea, not to argue it.
-        */}
-        <motion.p
-          variants={itemVariants}
-          className="mt-5 text-lg text-muted-foreground"
-        >
-          {componentCount} components. Copy, paste, ship.
-        </motion.p>
-
-        <motion.div
-          variants={itemVariants}
-          className="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row"
-        >
-          <Button
-            size="lg"
-            asChild
-            className="w-full gap-2 shadow-brand sm:w-auto"
-          >
-            {/* This was `target="_blank"` on an internal route, which opened
-                the docs in a new tab and dropped client-side navigation. */}
-            <Link href="/docs/getting-started/introduction">
-              Browse components
-              <ArrowRight className="size-4" />
-            </Link>
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            asChild
-            className="w-full gap-2 sm:w-auto"
-          >
-            <a
-              href={siteConfig.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <GitHubIcon className="size-4" />
-              Star on GitHub
-            </a>
-          </Button>
+          ) : null}
         </motion.div>
 
-        {/* The install command is the page's most important line, so it keeps
-            the Border Beam: the component demonstrating itself on the one
-            element everybody is meant to look at. */}
+        {/* `leading-[0.92]` with `pb` for the lit word: background-clipped text
+            only paints inside the padding box, and a tighter line would cut
+            the descender off "pulse"'s p. */}
+        <motion.h1
+          variants={itemVariants}
+          className="mt-8 font-wide text-[clamp(1.85rem,6.1vw,5.6rem)] leading-[0.92] font-black tracking-[-0.045em] text-balance uppercase"
+        >
+          Animated React components with a{" "}
+          <span className="text-signal-gradient pb-[0.08em]">pulse.</span>
+        </motion.h1>
+
         <motion.div
           variants={itemVariants}
-          className="relative mt-9 w-full max-w-xl"
+          className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end"
         >
-          <BorderBeam duration={7} arc={95} className="rounded-xl">
-            <div className="flex items-center gap-3 overflow-hidden rounded-[inherit] py-3.5 pr-12 pl-4 text-left">
-              <span aria-hidden="true" className="text-brand select-none">
-                $
-              </span>
-              <code className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground sm:text-sm">
-                npx shadcn@latest add {siteConfig.url}/r/border-beam.json
-              </code>
+          <p className="max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {componentCount} components you install as source, not as a package.
+            Copy, paste, ship, then change anything.
+          </p>
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:justify-end">
+            <Button
+              size="lg"
+              asChild
+              className="gap-2 rounded-full px-6 shadow-brand"
+            >
+              <Link href="/docs/getting-started/introduction">
+                Browse components
+                <ArrowRight className="size-4" />
+              </Link>
+            </Button>
+            <div className="relative min-w-0 sm:w-[24rem]">
+              <div className="flex items-center gap-3 overflow-hidden rounded-full border border-border bg-card/60 py-3 pr-12 pl-5 backdrop-blur">
+                <span aria-hidden="true" className="text-signal select-none">
+                  $
+                </span>
+                <code className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
+                  {installCommand}
+                </code>
+              </div>
+              <CopyButton
+                value={installCommand}
+                label="Copy install command"
+                className="top-1/2 right-2 z-20 -translate-y-1/2"
+              />
             </div>
-          </BorderBeam>
-          <CopyButton
-            value={installCommand}
-            label="Copy install command"
-            className="top-1/2 right-2 z-20 -translate-y-1/2"
-          />
+          </div>
+        </motion.div>
+
+        {/* The stage. The visualizer is the real component at full width,
+            framed like an analyser with its channel labels and a ruler. */}
+        <motion.div
+          variants={itemVariants}
+          className="relative mt-12 overflow-hidden rounded-3xl border border-border bg-card/40 backdrop-blur-sm"
+        >
+          <div className="flex items-center justify-between border-b border-border/70 px-5 py-3 eyebrow">
+            <span className="flex items-center gap-2">
+              <span className="size-1.5 rounded-full bg-accent-pink" />
+              Audio Visualizer
+            </span>
+            <span className="hidden sm:inline">Input · Synth 120 BPM</span>
+            <Link
+              href="/docs/component/audio-visualizer"
+              className="text-foreground/70 transition-colors hover:text-foreground"
+            >
+              Open<span className="sr-only"> Audio Visualizer</span>
+            </Link>
+          </div>
+          <div className="px-3 pt-8 sm:px-8">
+            <AudioVisualizer
+              barCount={72}
+              gap={3}
+              className="h-40 sm:h-56"
+              aria-label="Audio visualizer playing a synthetic beat"
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            className="flex justify-between border-t border-border/70 px-5 py-2.5 eyebrow text-[10px]"
+          >
+            {SCALE.map((mark) => (
+              <span key={mark}>{mark}</span>
+            ))}
+          </div>
         </motion.div>
       </motion.div>
 
-      {/* Every component, ticking past. It shows the breadth of the library in
-          one glance and puts a real link to each page at the top of the site. */}
-      <div className="relative border-y border-border/60 bg-card/30 py-3 backdrop-blur">
+      {/* Every component as a numbered tracklist, ticking past. It shows the
+          breadth of the library in one glance and links each page. */}
+      <div className="relative border-y border-border/60 bg-card/20 py-3">
         <Marquee speed={32} pauseOnHover fadeEdges>
-          {components.map(({ title, href }) => (
+          {components.map(({ title, href }, index) => (
             <Link
               key={href}
               href={href}
-              className="mx-3 rounded-full border border-border/60 bg-background/60 px-3 py-1 text-xs whitespace-nowrap text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground"
+              className="mx-4 inline-flex items-baseline gap-2 text-xs whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
             >
+              <span
+                aria-hidden="true"
+                className="font-mono text-[10px] text-foreground/60 tabular-nums"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
               {title}
             </Link>
           ))}

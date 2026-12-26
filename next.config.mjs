@@ -1,3 +1,5 @@
+import { withSentryConfig } from "@sentry/nextjs/config";
+
 /**
  * The six component categories, as a path-matching alternation.
  *
@@ -147,4 +149,18 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+/*
+ * Sentry uploads source maps when `SENTRY_AUTH_TOKEN` is set on the build
+ * host, so production stack traces point at real files. Without the token the
+ * build is unchanged apart from the SDK's own instrumentation.
+ */
+export default withSentryConfig(nextConfig, {
+  org: "nikhil-singh",
+  project: "ui-beats",
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  widenClientFileUpload: true,
+  silent: !process.env.CI,
+  // The plugin reports its own usage to Sentry on every build otherwise,
+  // including CI runs and contributors' machines.
+  telemetry: false,
+});

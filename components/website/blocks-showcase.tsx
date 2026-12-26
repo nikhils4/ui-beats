@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight, Blocks } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { getComponentsByCategory } from "@/lib/registry";
+import { SectionAction, SectionHead } from "@/components/website/section-head";
 
 /**
  * The lead sentence of `whenToUse`.
@@ -40,37 +41,35 @@ export function BlocksShowcase() {
   return (
     <section className="relative border-t border-border/60 bg-muted/20">
       <div className="mx-auto max-w-(--breakpoint-xl) px-4 py-20 md:px-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-brand uppercase">
-              <Blocks className="size-3.5" />
-              Blocks
-            </p>
-            <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-tighter text-balance sm:text-4xl">
-              Whole sections, not just parts
-            </h2>
-            <p className="mt-3 max-w-lg text-sm text-muted-foreground">
-              Install a block and it brings every component it is built from
-              with it. One command, a finished section, and a file you own.
-            </p>
-          </div>
-          <Link
-            href="/docs/block/hero"
-            className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            All {blocks.length} blocks
-            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-        </div>
+        <SectionHead
+          track="02"
+          label="Blocks"
+          title="Whole sections, one command"
+          description="Install a block and it brings every component it is built from with it. A finished section, and a file you own."
+          action={
+            <Link href="/docs/block/hero" className="group">
+              <SectionAction>
+                All {blocks.length} blocks
+                <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </SectionAction>
+            </Link>
+          }
+        />
 
-        <ul className="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-          {blocks.map((block) => (
+        <ul className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {blocks.map((block, index) => (
             <li key={block.name}>
               <Link
                 href={block.href}
                 className="group flex h-full flex-col border-t border-border/70 py-5 transition-colors hover:border-brand/50"
               >
-                <p className="flex items-center gap-1.5 text-sm font-semibold">
+                <span
+                  aria-hidden="true"
+                  className="eyebrow text-[10px] text-foreground/60 tabular-nums"
+                >
+                  B{String(index + 1).padStart(2, "0")}
+                </span>
+                <p className="mt-2 flex items-center gap-1.5 font-wide text-lg font-extrabold tracking-[-0.02em] uppercase">
                   {block.title}
                   <ArrowUpRight className="size-3.5 text-brand opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
                 </p>

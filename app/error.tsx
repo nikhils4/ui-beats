@@ -1,5 +1,6 @@
 "use client";
 
+import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site";
@@ -15,7 +16,9 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  // React has already caught this, so Sentry would never see it otherwise.
   useEffect(() => {
+    Sentry.captureException(error);
     console.error("Unhandled application error:", error);
   }, [error]);
 

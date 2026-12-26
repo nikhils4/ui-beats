@@ -56,7 +56,7 @@ export function Footer() {
       <div className="mx-auto max-w-(--breakpoint-2xl) px-4 py-14 md:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="font-display text-base font-bold tracking-tight">
+            <p className="font-wide text-base font-extrabold tracking-[-0.02em] uppercase">
               {siteConfig.name}
             </p>
             <p className="mt-2 max-w-56 text-sm leading-relaxed text-muted-foreground">
@@ -98,7 +98,16 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t pt-6 text-sm text-muted-foreground sm:flex-row">
+        {/* The wordmark as a sign-off, set so large it reads as texture.
+            Decorative: the name is already in the column above. */}
+        <p
+          aria-hidden="true"
+          className="mt-16 overflow-hidden font-wide text-[clamp(2.75rem,16.5vw,15.5rem)] leading-[0.8] font-black tracking-[-0.06em] whitespace-nowrap text-foreground/[0.07] uppercase select-none"
+        >
+          UI Beats
+        </p>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t pt-6 text-sm text-muted-foreground sm:flex-row">
           <p>
             Crafted by{" "}
             <a

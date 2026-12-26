@@ -24,7 +24,9 @@ const containerVariants = {
 
 const navLinks = [
   { href: "/docs/getting-started/introduction", label: "Docs", match: "/docs" },
+  { href: "/motion-studio", label: "Studio", match: "/motion-studio" },
   { href: "/blogs", label: "Blog", match: "/blogs" },
+  { href: "/sponsors", label: "Sponsors", match: "/sponsors" },
 ];
 
 export function Header({ stars = 0 }: { stars?: number }) {
@@ -45,7 +47,7 @@ export function Header({ stars = 0 }: { stars?: number }) {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-xl"
+      className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/75 backdrop-blur-xl"
     >
       {showScrollProgress ? <ScrollProgress /> : null}
       <div className="mx-auto flex h-16 max-w-(--breakpoint-2xl) items-center gap-6 px-4 md:px-8">
@@ -54,19 +56,16 @@ export function Header({ stars = 0 }: { stars?: number }) {
           <span className="sr-only">{siteConfig.name} home</span>
         </Link>
 
-        <nav
-          aria-label="Main"
-          className="hidden items-center gap-1 text-sm sm:flex"
-        >
+        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {navLinks.map(({ href, label, match }) => (
             <Link
               key={href}
               href={href}
               className={cn(
-                "rounded-lg px-3 py-1.5 font-medium transition-colors",
+                "rounded-full px-3 py-1.5 eyebrow transition-colors",
                 pathname.startsWith(match)
                   ? "bg-accent text-foreground"
-                  : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
+                  : "hover:bg-accent/60 hover:text-foreground",
               )}
             >
               {label}
@@ -75,7 +74,9 @@ export function Header({ stars = 0 }: { stars?: number }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <div className="hidden md:block">
+          {/* Search joins at lg: with four nav links, md has no room for it
+              beside the star count and the theme toggle. */}
+          <div className="hidden lg:block">
             <CommandMenu />
           </div>
 
@@ -83,7 +84,7 @@ export function Header({ stars = 0 }: { stars?: number }) {
             variant="outline"
             size="sm"
             asChild
-            className="gap-1.5 font-medium"
+            className="gap-1.5 rounded-full font-medium"
           >
             <a
               rel="noopener noreferrer"

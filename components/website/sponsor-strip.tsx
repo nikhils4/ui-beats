@@ -49,7 +49,14 @@ export function SponsorStrip({
               // A backer's own file from `public/`, at a size `next/image`
               // would only add a loader round trip to.
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={backer.logo} alt="" className="h-4 w-auto" />
+              <img
+                src={backer.logo}
+                alt=""
+                className={cn(
+                  "h-4 w-auto",
+                  backer.darkLogoWhite && "dark:brightness-0 dark:invert",
+                )}
+              />
             ) : null}
             <span className="font-medium text-foreground group-hover:underline">
               {backer.name}

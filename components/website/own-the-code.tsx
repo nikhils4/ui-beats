@@ -9,6 +9,7 @@ import {
   tagFor,
 } from "@/lib/playground";
 import { getComponent } from "@/lib/registry";
+import { SectionHead } from "@/components/website/section-head";
 import { siteConfig } from "@/lib/site";
 
 function steps(installPath: string) {
@@ -78,23 +79,19 @@ export async function OwnTheCode() {
       <div className="mx-auto max-w-(--breakpoint-xl) px-4 py-20 md:px-8">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
           <div className="max-w-md">
-            <p className="text-xs font-semibold tracking-[0.2em] text-brand uppercase">
-              Copy, paste, own
-            </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tighter text-balance sm:text-4xl">
-              Every component is a file in your project
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Nothing to import from node_modules. The CLI writes the source
-              into your repo, and from then on it is yours.
-            </p>
+            <SectionHead
+              track="03"
+              label="Copy, paste, own"
+              title="A file in your project"
+              description="Nothing to import from node_modules. The CLI writes the source into your repo, and from then on it is yours."
+            />
 
             {/* Numbered by a mono index rather than a filled circle: three
                 short lines should read as a caption, not a feature list. */}
             <ol className="mt-8 grid gap-3">
               {steps(installedAt).map((step, index) => (
                 <li key={step.title} className="flex gap-3 text-sm">
-                  <span className="pt-px font-mono text-xs text-brand/70">
+                  <span className="pt-px font-mono text-xs text-signal">
                     0{index + 1}
                   </span>
                   <p className="leading-relaxed text-muted-foreground">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Bot, SlidersHorizontal } from "lucide-react";
+import { SectionHead } from "@/components/website/section-head";
 import { CodeBlock } from "@/components/website/code-block";
 
 /**
@@ -15,21 +16,18 @@ export function BuiltForYourWorkflow() {
   return (
     <section className="border-t border-border/60 bg-muted/20">
       <div className="mx-auto max-w-(--breakpoint-xl) px-4 py-20 md:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.2em] text-brand uppercase">
-            Built for how you build
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tighter text-balance sm:text-4xl">
-            Pick it with your agent. Tune it before you copy.
-          </h2>
-        </div>
+        <SectionHead
+          track="04"
+          label="Built for how you build"
+          title="Pick it with your agent. Tune it before you copy."
+        />
 
         <div className="mt-12 grid gap-4 lg:grid-cols-2">
-          <div className="flex min-w-0 flex-col rounded-2xl border bg-card p-6 shadow-subtle sm:p-8">
+          <div className="flex min-w-0 flex-col rounded-3xl border bg-card/60 p-6 sm:p-8">
             <span className="flex size-10 items-center justify-center rounded-lg border border-brand/20 bg-brand-subtle text-brand">
               <Bot className="size-5" />
             </span>
-            <h3 className="mt-5 text-xl font-semibold tracking-tight">
+            <h3 className="mt-5 font-wide text-xl font-extrabold tracking-[-0.02em] uppercase">
               Your agent knows the catalogue
             </h3>
             <p className="mt-2.5 leading-relaxed text-muted-foreground">
@@ -55,11 +53,11 @@ export function BuiltForYourWorkflow() {
             </Link>
           </div>
 
-          <div className="flex min-w-0 flex-col rounded-2xl border bg-card p-6 shadow-subtle sm:p-8">
+          <div className="flex min-w-0 flex-col rounded-3xl border bg-card/60 p-6 sm:p-8">
             <span className="flex size-10 items-center justify-center rounded-lg border border-brand/20 bg-brand-subtle text-brand">
               <SlidersHorizontal className="size-5" />
             </span>
-            <h3 className="mt-5 text-xl font-semibold tracking-tight">
+            <h3 className="mt-5 font-wide text-xl font-extrabold tracking-[-0.02em] uppercase">
               Every prop is a dial
             </h3>
             <p className="mt-2.5 leading-relaxed text-muted-foreground">

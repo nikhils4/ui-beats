@@ -25,6 +25,10 @@
   --accent-cyan: oklch(0.72 0.14 210);
   --accent-pink: oklch(0.68 0.2 355);
 
+  /* Signal: the "live" LED. Tiny doses only, never a fill. Dark enough on
+     white to pass AA as 11px text, where it labels "New". */
+  --signal: oklch(0.5 0.15 145);
+
   --background: oklch(0.994 0.002 285);
   --foreground: oklch(0.19 0.015 285);
 
@@ -91,10 +95,13 @@
   --accent-cyan: oklch(0.78 0.13 205);
   --accent-pink: oklch(0.74 0.18 355);
 
-  --background: oklch(0.155 0.012 285);
+  --signal: oklch(0.87 0.2 135);
+
+  /* A deeper stage than the old charcoal, so lit things read as lit. */
+  --background: oklch(0.135 0.012 285);
   --foreground: oklch(0.965 0.004 285);
 
-  --card: oklch(0.195 0.015 285);
+  --card: oklch(0.175 0.014 285);
   --card-foreground: var(--foreground);
   --popover: oklch(0.205 0.016 285);
   --popover-foreground: var(--foreground);
@@ -173,6 +180,7 @@
   --color-brand-subtle: var(--brand-subtle);
   --color-accent-cyan: var(--accent-cyan);
   --color-accent-pink: var(--accent-pink);
+  --color-signal: var(--signal);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -192,8 +200,7 @@
   /* Fonts are wired up from next/font in app/layout.tsx. */
   --font-sans:
     var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display:
-    var(--font-bricolage), var(--font-instrument-sans), sans-serif;
+  --font-display: var(--font-archivo), var(--font-instrument-sans), sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -210,6 +217,17 @@
   --animate-shimmer: shimmer 2s linear infinite;
   --animate-float: float 7s ease-in-out infinite;
   --animate-aurora: aurora 18s ease-in-out infinite;
+  --animate-led: led 2.4s ease-in-out infinite;
+
+  @keyframes led {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
 
   @keyframes gradient-x {
     0%,
@@ -348,6 +366,56 @@
 @utility bg-dots {
   background-image: radial-gradient(var(--border) 1px, transparent 1px);
   background-size: 20px 20px;
+}
+
+/* The wide cut of Archivo, for display lines set like hardware labels. */
+@utility font-wide {
+  /* The next/font variables directly. `--font-display` and `--font-mono` live
+     in `@theme inline`, which inlines them into Tailwind's own utilities and
+     emits no runtime variable, so `var(--font-display)` here would be empty
+     and fall back to the body face. */
+  font-family: var(--font-archivo), var(--font-instrument-sans), sans-serif;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+}
+
+/* Track-number labels: mono, spaced, quiet. */
+@utility eyebrow {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* The signal colour ramp as text, for the one lit word in a headline. Same
+   descender caveat as `text-gradient`. */
+@utility text-signal-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--brand) 0%,
+    var(--accent-pink) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Numbered channels with no JavaScript: the grid resets the counter and each
+   strip's label prints its own number, so reordering tiles renumbers them. */
+@utility channel-grid {
+  counter-reset: channel;
+}
+
+@utility channel {
+  counter-increment: channel;
+}
+
+@utility channel-number {
+  &::before {
+    content: "CH " counter(channel, decimal-leading-zero);
+  }
 }
 
 @utility surface {
